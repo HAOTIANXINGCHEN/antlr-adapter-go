@@ -1,5 +1,6 @@
 package main
 
+//
 //import (
 //	"antlr-adapter-go/analyzers/antlr4/csharp"
 //	"fmt"
@@ -14,17 +15,12 @@ package main
 //
 //type ClassInfo struct {
 //	Name      string
-//	Methods   []MethodInfo
+//	Methods   []FunctionInfo
 //	StartLine int
 //	EndLine   int
 //}
 //
-//type MethodInfo struct {
-//	Name      string
-//	StartLine int
-//	EndLine   int
-//}
-//
+
 //func (a *CSharpAnalyzer) EnterClass_definition(ctx *csharp.Class_definitionContext) {
 //	className := ctx.Identifier().GetText()
 //	classInfo := ClassInfo{
@@ -42,14 +38,14 @@ package main
 //
 //	methodName := ctx.Identifier().GetText()
 //	currentClass := &a.Classes[len(a.Classes)-1]
-//	currentClass.Methods = append(currentClass.Methods, MethodInfo{
+//	currentClass.Methods = append(currentClass.Methods, FunctionInfo{
 //		Name:      methodName,
 //		StartLine: ctx.GetStart().GetLine(),
 //		EndLine:   ctx.GetStop().GetLine(),
 //	})
 //}
 //
-//func main() {
+//func main2() {
 //	input, _ := antlr.NewFileStream("Example.cs")
 //	lexer := csharp.NewCSharpLexer(input)
 //	stream := antlr.NewCommonTokenStream(lexer, antlr.TokenDefaultChannel)

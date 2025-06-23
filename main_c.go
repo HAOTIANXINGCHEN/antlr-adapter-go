@@ -6,13 +6,6 @@ import (
 	"github.com/antlr4-go/antlr/v4"
 )
 
-// 函数信息结构体
-type FunctionInfo struct {
-	Name      string
-	StartLine int
-	EndLine   int
-}
-
 // 监听器结构体
 type FunctionExtractor struct {
 	*c.BaseCListener
@@ -29,7 +22,7 @@ func (e *FunctionExtractor) EnterFunctionDefinition(ctx *c.FunctionDefinitionCon
 }
 
 // ✅ 从字符串中提取函数定义
-func extractFunctionsFromString(code string) []FunctionInfo {
+func extractCFunctionsFromString(code string) []FunctionInfo {
 	input := antlr.NewInputStream(code)
 	lexer := c.NewCLexer(input)
 	stream := antlr.NewCommonTokenStream(lexer, antlr.TokenDefaultChannel)
@@ -42,7 +35,7 @@ func extractFunctionsFromString(code string) []FunctionInfo {
 }
 
 // ✅ 从文件中提取函数定义
-func extractFunctionsFromFile(path string) ([]FunctionInfo, error) {
+func extractCFunctionsFromFile(path string) ([]FunctionInfo, error) {
 	input, err := antlr.NewFileStream(path)
 	if err != nil {
 		return nil, err
@@ -72,14 +65,14 @@ int add(int a, int b) {
 `
 
 	fmt.Println("从字符串提取函数信息：")
-	functions := extractFunctionsFromString(code)
+	functions := extractCFunctionsFromString(code)
 	for _, fn := range functions {
 		fmt.Printf("函数名: %s\n起始行: %d\n结束行: %d\n\n", fn.Name, fn.StartLine, fn.EndLine)
 	}
 
 	// ✅ 示例：从文件提取（可启用）
 	/*
-		functions, err := extractFunctionsFromFile("E:\\All_Code_Project\\C\\student.c")
+		functions, err := extractCFunctionsFromFile ("E:\\All_Code_Project\\C\\student.c")
 		if err != nil {
 			log.Fatalf("提取失败: %v", err)
 		}

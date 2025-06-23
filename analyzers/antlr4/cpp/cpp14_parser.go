@@ -31207,8 +31207,8 @@ func (p *CPP14Parser) MemberDeclarator() (localctx IMemberDeclaratorContext) {
 		case 2:
 			p.SetState(1708)
 
-			if !(this.IsPureSpecifierAllowed()) {
-				p.SetError(antlr.NewFailedPredicateException(p, " this.IsPureSpecifierAllowed() ", ""))
+			if !(p.IsPureSpecifierAllowed()) {
+				p.SetError(antlr.NewFailedPredicateException(p, " IsPureSpecifierAllowed() ", ""))
 				goto errorExit
 			}
 			{
@@ -31219,8 +31219,8 @@ func (p *CPP14Parser) MemberDeclarator() (localctx IMemberDeclaratorContext) {
 		case 3:
 			p.SetState(1710)
 
-			if !(this.IsPureSpecifierAllowed()) {
-				p.SetError(antlr.NewFailedPredicateException(p, " this.IsPureSpecifierAllowed() ", ""))
+			if !(p.IsPureSpecifierAllowed()) {
+				p.SetError(antlr.NewFailedPredicateException(p, " IsPureSpecifierAllowed() ", ""))
 				goto errorExit
 			}
 			{
@@ -39165,10 +39165,10 @@ func (p *CPP14Parser) NoPointerDeclarator_Sempred(localctx antlr.RuleContext, pr
 func (p *CPP14Parser) MemberDeclarator_Sempred(localctx antlr.RuleContext, predIndex int) bool {
 	switch predIndex {
 	case 7:
-		return this.IsPureSpecifierAllowed()
+		return p.IsPureSpecifierAllowed()
 
 	case 8:
-		return this.IsPureSpecifierAllowed()
+		return p.IsPureSpecifierAllowed()
 
 	default:
 		panic("No predicate with index: " + fmt.Sprint(predIndex))

@@ -6,17 +6,10 @@ import (
 	"github.com/antlr4-go/antlr/v4"
 )
 
-// 方法信息结构体
-type MethodInfo struct {
-	Name      string
-	StartLine int
-	EndLine   int
-}
-
 // Java 方法分析器
 type JavaAnalyzer struct {
 	*java.BaseJavaParserListener
-	Methods []MethodInfo
+	Methods []FunctionInfo
 }
 
 func (a *JavaAnalyzer) EnterMethodDeclaration(ctx *java.MethodDeclarationContext) {
@@ -24,7 +17,7 @@ func (a *JavaAnalyzer) EnterMethodDeclaration(ctx *java.MethodDeclarationContext
 	start := ctx.GetStart().GetLine()
 	end := ctx.GetStop().GetLine()
 
-	a.Methods = append(a.Methods, MethodInfo{
+	a.Methods = append(a.Methods, FunctionInfo{
 		Name:      methodName,
 		StartLine: start,
 		EndLine:   end,
@@ -32,7 +25,7 @@ func (a *JavaAnalyzer) EnterMethodDeclaration(ctx *java.MethodDeclarationContext
 }
 
 // ✅ 从 Java 源码字符串分析
-func analyzeJavaFromString(code string) []MethodInfo {
+func analyzeJavaFromString(code string) []FunctionInfo {
 	input := antlr.NewInputStream(code)
 	lexer := java.NewJavaLexer(input)
 	stream := antlr.NewCommonTokenStream(lexer, antlr.TokenDefaultChannel)
@@ -46,7 +39,7 @@ func analyzeJavaFromString(code string) []MethodInfo {
 }
 
 // ✅ 可选：从 Java 源码文件分析
-func analyzeJavaFromFile(path string) ([]MethodInfo, error) {
+func analyzeJavaFromFile(path string) ([]FunctionInfo, error) {
 	input, err := antlr.NewFileStream(path)
 	if err != nil {
 		return nil, err
@@ -62,7 +55,7 @@ func analyzeJavaFromFile(path string) ([]MethodInfo, error) {
 	return analyzer.Methods, nil
 }
 
-func main2() {
+func main5() {
 	// 示例 代码
 	code := `
 public class Demo {
