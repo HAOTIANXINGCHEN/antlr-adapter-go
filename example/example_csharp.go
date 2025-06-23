@@ -1,8 +1,7 @@
-package main
+package example
 
 import (
 	"antlr-adapter-go/analyzers/antlr4/csharp" // 替换为你的实际路径
-	"fmt"
 	"github.com/antlr4-go/antlr/v4"
 )
 
@@ -68,41 +67,37 @@ func extractCSharpFunctionsFromFile(path string) ([]FunctionInfo, error) {
 	return extractor.Functions, nil
 }
 
-func main() {
-	code := `
-using System;
-
-namespace DemoApp {
-    class Program {
-        static void Main(string[] args) {
-            Console.WriteLine("Hello from C#");
-        }
-
-        public int Add(int a, int b) {
-            return a + b;
-        }
-
-        private static double Multiply(double x, double y) {
-            return x * y;
-        }
-    }
-}
-`
-
-	fmt.Println("从字符串提取 C# 函数信息：")
-	functions := extractCSharpFunctionsFromString(code)
-	for _, fn := range functions {
-		fmt.Printf("函数名: %s\n起始行: %d\n结束行: %d\n\n", fn.Name, fn.StartLine, fn.EndLine)
-	}
-
-	// ✅ 示例：从文件中提取（可启用）
-	/*
-		functions, err := extractCSharpFunctionsFromFile("E:\\All_Code_Project\\CSharp\\Program.cs")
-		if err != nil {
-			log.Fatalf("提取失败: %v", err)
-		}
-		for _, fn := range functions {
-			fmt.Printf("函数名: %s\n起始行: %d\n结束行: %d\n\n", fn.Name, fn.StartLine, fn.EndLine)
-		}
-	*/
-}
+//func main() {
+//	code := `
+//using System;
+//
+//namespace DemoApp {
+//    class Program {
+//        static void Main(string[] args) {
+//            Console.WriteLine("Hello from C#!");
+//        }
+//
+//        public int Subtract(int x, int y) {
+//            return x - y;
+//        }
+//    }
+//}
+//`
+//
+//	fmt.Println("从字符串提取 C# 函数信息：")
+//	functions := extractCSharpFunctionsFromString(code)
+//	for _, fn := range functions {
+//		fmt.Printf("函数名: %s\n起始行: %d\n结束行: %d\n\n", fn.Name, fn.StartLine, fn.EndLine)
+//	}
+//
+//	// ✅ 示例：从文件中提取（可启用）
+//	/*
+//		functions, err := extractCSharpFunctionsFromFile("E:\\All_Code_Project\\CSharp\\Program.cs")
+//		if err != nil {
+//			log.Fatalf("提取失败: %v", err)
+//		}
+//		for _, fn := range functions {
+//			fmt.Printf("函数名: %s\n起始行: %d\n结束行: %d\n\n", fn.Name, fn.StartLine, fn.EndLine)
+//		}
+//	*/
+//}

@@ -1,8 +1,7 @@
-package main
+package example
 
 import (
 	"antlr-adapter-go/analyzers/antlr4/cpp" // 替换为你的实际包名
-	"fmt"
 	"github.com/antlr4-go/antlr/v4"
 )
 
@@ -54,41 +53,41 @@ func extractcPPFunctionsFromFile(path string) ([]FunctionInfo, error) {
 	return extractor.Functions, nil
 }
 
-func main3() {
-	// 示例 C++ 代码
-	code := `
-#include <iostream>
-
-class MyClass {
-public:
-    void hello() {
-        std::cout << "Hello, C++!" << std::endl;
-    }
-};
-
-int add(int a, int b) {
-    return a + b;
-}
-
-static double multiply(double x, double y) {
-    return x * y;
-}
-`
-
-	fmt.Println("从字符串提取函数信息：")
-	functions := extractCppFunctionsFromString(code)
-	for _, fn := range functions {
-		fmt.Printf("函数名: %s\n起始行: %d\n结束行: %d\n\n", fn.Name, fn.StartLine, fn.EndLine)
-	}
-
-	// ✅ 示例：从文件提取（可启用）
-	/*
-		functions, err := extractcPPFunctionsFromFile("E:\\All_Code_Project\\CPP\\example.cpp")
-		if err != nil {
-			log.Fatalf("提取失败: %v", err)
-		}
-		for _, fn := range functions {
-			fmt.Printf("函数名: %s\n起始行: %d\n结束行: %d\n\n", fn.Name, fn.StartLine, fn.EndLine)
-		}
-	*/
-}
+//func main() {
+//	// 示例 C++ 代码
+//	code := `
+//#include <iostream>
+//
+//class MyClass {
+//public:
+//    void hello() {
+//        std::cout << "Hello, C++!" << std::endl;
+//    }
+//};
+//
+//int add(int a, int b) {
+//    return a + b;
+//}
+//
+//static double multiply(double x, double y) {
+//    return x * y;
+//}
+//`
+//
+//	fmt.Println("从字符串提取函数信息：")
+//	functions := extractCppFunctionsFromString(code)
+//	for _, fn := range functions {
+//		fmt.Printf("函数名: %s\n起始行: %d\n结束行: %d\n\n", fn.Name, fn.StartLine, fn.EndLine)
+//	}
+//
+//	// ✅ 示例：从文件提取（可启用）
+//	/*
+//		functions, err := extractcPPFunctionsFromFile("E:\\All_Code_Project\\CPP\\example.cpp")
+//		if err != nil {
+//			log.Fatalf("提取失败: %v", err)
+//		}
+//		for _, fn := range functions {
+//			fmt.Printf("函数名: %s\n起始行: %d\n结束行: %d\n\n", fn.Name, fn.StartLine, fn.EndLine)
+//		}
+//	*/
+//}

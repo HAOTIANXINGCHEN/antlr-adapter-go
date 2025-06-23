@@ -1,8 +1,7 @@
-package main
+package example
 
 import (
 	"antlr-adapter-go/analyzers/antlr4/c" // 替换为实际生成的解析器包路径
-	"fmt"
 	"github.com/antlr4-go/antlr/v4"
 )
 
@@ -50,34 +49,34 @@ func extractCFunctionsFromFile(path string) ([]FunctionInfo, error) {
 	return extractor.Functions, nil
 }
 
-func main2() {
-	// 示例代码
-	code := `
-#include <stdio.h>
-
-void hello() {
-    printf("Hello, World!\\n");
-}
-
-int add(int a, int b) {
-    return a + b;
-}
-`
-
-	fmt.Println("从字符串提取函数信息：")
-	functions := extractCFunctionsFromString(code)
-	for _, fn := range functions {
-		fmt.Printf("函数名: %s\n起始行: %d\n结束行: %d\n\n", fn.Name, fn.StartLine, fn.EndLine)
-	}
-
-	// ✅ 示例：从文件提取（可启用）
-	/*
-		functions, err := extractCFunctionsFromFile ("E:\\All_Code_Project\\C\\student.c")
-		if err != nil {
-			log.Fatalf("提取失败: %v", err)
-		}
-		for _, fn := range functions {
-			fmt.Printf("函数名: %s\n起始行: %d\n结束行: %d\n\n", fn.Name, fn.StartLine, fn.EndLine)
-		}
-	*/
-}
+//func main() {
+//	// 示例代码
+//	code := `
+//#include <stdio.h>
+//
+//void hello() {
+//    printf("Hello, World!\\n");
+//}
+//
+//int add(int a, int b) {
+//    return a + b;
+//}
+//`
+//
+//	fmt.Println("从字符串提取函数信息：")
+//	functions := extractCFunctionsFromString(code)
+//	for _, fn := range functions {
+//		fmt.Printf("函数名: %s\n起始行: %d\n结束行: %d\n\n", fn.Name, fn.StartLine, fn.EndLine)
+//	}
+//
+//	// ✅ 示例：从文件提取（可启用）
+//	/*
+//		functions, err := extractCFunctionsFromFile ("E:\\All_Code_Project\\C\\student.c")
+//		if err != nil {
+//			log.Fatalf("提取失败: %v", err)
+//		}
+//		for _, fn := range functions {
+//			fmt.Printf("函数名: %s\n起始行: %d\n结束行: %d\n\n", fn.Name, fn.StartLine, fn.EndLine)
+//		}
+//	*/
+//}

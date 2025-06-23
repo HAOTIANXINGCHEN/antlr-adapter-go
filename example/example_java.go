@@ -1,8 +1,7 @@
-package main
+package example
 
 import (
 	"antlr-adapter-go/analyzers/antlr4/java" // 替换为你生成 Java 语法的实际路径
-	"fmt"
 	"github.com/antlr4-go/antlr/v4"
 )
 
@@ -55,38 +54,33 @@ func analyzeJavaFromFile(path string) ([]FunctionInfo, error) {
 	return analyzer.Methods, nil
 }
 
-func main5() {
-	// 示例 代码
-	code := `
-public class Demo {
-
-    public void sayHello() {
-        System.out.println("Hello, Java!");
-    }
-
-    public int add(int a, int b) {
-        return a + b;
-    }
-
-    private String greet(String name) {
-        return "Hi, " + name;
-    }
-}
-`
-
-	fmt.Println("从字符串中分析 Java 函数信息：")
-	methods := analyzeJavaFromString(code)
-	for _, m := range methods {
-		fmt.Printf("函数名: %s\n起始行: %d\n结束行: %d\n\n", m.Name, m.StartLine, m.EndLine)
-	}
-
-	// ✅ 示例：从文件读取（如需要启用）
-	/*
-		methods, err := analyzeJavaFromFile("java代码路径")
-		if err != nil {
-			log.Fatalf("分析失败: %v", err)
-		}
-		for _, m := range methods {
-			fmt.Printf("函数名: %s\n起始行: %d\n结束行: %d\n\n", m.Name, m.StartLine, m.EndLine)
-		}*/
-}
+//func main() {
+//	// 示例 代码
+//	code := `
+//public class Demo {
+//    public void greet() {
+//        System.out.println("Hello from Java!");
+//    }
+//
+//    public int add(int a, int b) {
+//        return a + b;
+//    }
+//}
+//`
+//
+//	fmt.Println("从字符串中分析 Java 函数信息：")
+//	methods := analyzeJavaFromString(code)
+//	for _, m := range methods {
+//		fmt.Printf("函数名: %s\n起始行: %d\n结束行: %d\n\n", m.Name, m.StartLine, m.EndLine)
+//	}
+//
+//	// ✅ 示例：从文件读取（如需要启用）
+//	/*
+//		methods, err := analyzeJavaFromFile("java代码路径")
+//		if err != nil {
+//			log.Fatalf("分析失败: %v", err)
+//		}
+//		for _, m := range methods {
+//			fmt.Printf("函数名: %s\n起始行: %d\n结束行: %d\n\n", m.Name, m.StartLine, m.EndLine)
+//		}*/
+//}
