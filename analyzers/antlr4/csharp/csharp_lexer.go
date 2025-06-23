@@ -1496,7 +1496,7 @@ func (l *CSharpLexer) Action(localctx antlr.RuleContext, ruleIndex, actionIndex 
 func (l *CSharpLexer) INTERPOLATED_REGULAR_STRING_START_Action(localctx antlr.RuleContext, actionIndex int) {
 	switch actionIndex {
 	case 0:
-		this.OnInterpolatedRegularStringStart()
+		l.OnInterpolatedRegularStringStart()
 
 	default:
 		panic("No registered action for: " + fmt.Sprint(actionIndex))
@@ -1505,7 +1505,7 @@ func (l *CSharpLexer) INTERPOLATED_REGULAR_STRING_START_Action(localctx antlr.Ru
 func (l *CSharpLexer) INTERPOLATED_VERBATIUM_STRING_START_Action(localctx antlr.RuleContext, actionIndex int) {
 	switch actionIndex {
 	case 1:
-		this.OnInterpolatedVerbatiumStringStart()
+		l.OnInterpolatedVerbatiumStringStart()
 
 	default:
 		panic("No registered action for: " + fmt.Sprint(actionIndex))
@@ -1514,7 +1514,7 @@ func (l *CSharpLexer) INTERPOLATED_VERBATIUM_STRING_START_Action(localctx antlr.
 func (l *CSharpLexer) OPEN_BRACE_Action(localctx antlr.RuleContext, actionIndex int) {
 	switch actionIndex {
 	case 2:
-		this.OnOpenBrace()
+		l.OnOpenBrace()
 
 	default:
 		panic("No registered action for: " + fmt.Sprint(actionIndex))
@@ -1523,7 +1523,7 @@ func (l *CSharpLexer) OPEN_BRACE_Action(localctx antlr.RuleContext, actionIndex 
 func (l *CSharpLexer) CLOSE_BRACE_Action(localctx antlr.RuleContext, actionIndex int) {
 	switch actionIndex {
 	case 3:
-		this.OnCloseBrace()
+		l.OnCloseBrace()
 
 	default:
 		panic("No registered action for: " + fmt.Sprint(actionIndex))
@@ -1532,7 +1532,7 @@ func (l *CSharpLexer) CLOSE_BRACE_Action(localctx antlr.RuleContext, actionIndex
 func (l *CSharpLexer) COLON_Action(localctx antlr.RuleContext, actionIndex int) {
 	switch actionIndex {
 	case 4:
-		this.OnColon()
+		l.OnColon()
 
 	default:
 		panic("No registered action for: " + fmt.Sprint(actionIndex))
@@ -1541,7 +1541,7 @@ func (l *CSharpLexer) COLON_Action(localctx antlr.RuleContext, actionIndex int) 
 func (l *CSharpLexer) OPEN_BRACE_INSIDE_Action(localctx antlr.RuleContext, actionIndex int) {
 	switch actionIndex {
 	case 5:
-		this.OpenBraceInside()
+		l.OpenBraceInside()
 
 	default:
 		panic("No registered action for: " + fmt.Sprint(actionIndex))
@@ -1550,7 +1550,7 @@ func (l *CSharpLexer) OPEN_BRACE_INSIDE_Action(localctx antlr.RuleContext, actio
 func (l *CSharpLexer) DOUBLE_QUOTE_INSIDE_Action(localctx antlr.RuleContext, actionIndex int) {
 	switch actionIndex {
 	case 6:
-		this.OnDoubleQuoteInside()
+		l.OnDoubleQuoteInside()
 
 	default:
 		panic("No registered action for: " + fmt.Sprint(actionIndex))
@@ -1559,7 +1559,7 @@ func (l *CSharpLexer) DOUBLE_QUOTE_INSIDE_Action(localctx antlr.RuleContext, act
 func (l *CSharpLexer) CLOSE_BRACE_INSIDE_Action(localctx antlr.RuleContext, actionIndex int) {
 	switch actionIndex {
 	case 7:
-		this.OnCloseBraceInside()
+		l.OnCloseBraceInside()
 
 	default:
 		panic("No registered action for: " + fmt.Sprint(actionIndex))
@@ -1588,7 +1588,7 @@ func (l *CSharpLexer) Sempred(localctx antlr.RuleContext, ruleIndex, predIndex i
 func (p *CSharpLexer) REGULAR_CHAR_INSIDE_Sempred(localctx antlr.RuleContext, predIndex int) bool {
 	switch predIndex {
 	case 0:
-		return this.IsRegularCharInside()
+		return p.IsRegularCharInside()
 
 	default:
 		panic("No predicate with index: " + fmt.Sprint(predIndex))
@@ -1598,7 +1598,7 @@ func (p *CSharpLexer) REGULAR_CHAR_INSIDE_Sempred(localctx antlr.RuleContext, pr
 func (p *CSharpLexer) VERBATIUM_DOUBLE_QUOTE_INSIDE_Sempred(localctx antlr.RuleContext, predIndex int) bool {
 	switch predIndex {
 	case 1:
-		return this.IsVerbatiumDoubleQuoteInside()
+		return p.IsVerbatiumDoubleQuoteInside()
 
 	default:
 		panic("No predicate with index: " + fmt.Sprint(predIndex))
@@ -1608,7 +1608,7 @@ func (p *CSharpLexer) VERBATIUM_DOUBLE_QUOTE_INSIDE_Sempred(localctx antlr.RuleC
 func (p *CSharpLexer) REGULAR_STRING_INSIDE_Sempred(localctx antlr.RuleContext, predIndex int) bool {
 	switch predIndex {
 	case 2:
-		return this.IsRegularCharInside()
+		return p.IsRegularCharInside()
 
 	default:
 		panic("No predicate with index: " + fmt.Sprint(predIndex))
@@ -1618,7 +1618,7 @@ func (p *CSharpLexer) REGULAR_STRING_INSIDE_Sempred(localctx antlr.RuleContext, 
 func (p *CSharpLexer) VERBATIUM_INSIDE_STRING_Sempred(localctx antlr.RuleContext, predIndex int) bool {
 	switch predIndex {
 	case 3:
-		return this.IsVerbatiumDoubleQuoteInside()
+		return p.IsVerbatiumDoubleQuoteInside()
 
 	default:
 		panic("No predicate with index: " + fmt.Sprint(predIndex))

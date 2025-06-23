@@ -23897,8 +23897,8 @@ func (p *CSharpParser) Local_variable_declaration() (localctx ILocal_variable_de
 			}
 			p.SetState(1438)
 
-			if !(this.IsLocalVariableDeclaration()) {
-				p.SetError(antlr.NewFailedPredicateException(p, " this.IsLocalVariableDeclaration() ", ""))
+			if !(p.IsLocalVariableDeclaration()) {
+				p.SetError(antlr.NewFailedPredicateException(p, " p.IsLocalVariableDeclaration() ", ""))
 				goto errorExit
 			}
 
@@ -50762,7 +50762,7 @@ func (p *CSharpParser) Sempred(localctx antlr.RuleContext, ruleIndex, predIndex 
 func (p *CSharpParser) Local_variable_declaration_Sempred(localctx antlr.RuleContext, predIndex int) bool {
 	switch predIndex {
 	case 0:
-		return this.IsLocalVariableDeclaration()
+		return p.IsLocalVariableDeclaration()
 
 	default:
 		panic("No predicate with index: " + fmt.Sprint(predIndex))
