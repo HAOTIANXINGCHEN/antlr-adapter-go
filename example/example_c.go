@@ -6,13 +6,13 @@ import (
 )
 
 // 监听器结构体
-type FunctionExtractor struct {
+type CFunctionExtractor struct {
 	*c.BaseCListener
 	Functions []FunctionInfo
 }
 
 // 进入函数定义时回调
-func (e *FunctionExtractor) EnterFunctionDefinition(ctx *c.FunctionDefinitionContext) {
+func (e *CFunctionExtractor) EnterFunctionDefinition(ctx *c.FunctionDefinitionContext) {
 	// 获取函数名（可根据实际 grammar 精细化）
 	name := ctx.Declarator().GetText()
 	start := ctx.GetStart().GetLine()
@@ -28,7 +28,7 @@ func extractCFunctionsFromString(code string) []FunctionInfo {
 	parser := c.NewCParser(stream)
 	tree := parser.CompilationUnit()
 
-	extractor := &FunctionExtractor{}
+	extractor := &CFunctionExtractor{}
 	antlr.NewParseTreeWalker().Walk(extractor, tree)
 	return extractor.Functions
 }
@@ -44,7 +44,7 @@ func extractCFunctionsFromFile(path string) ([]FunctionInfo, error) {
 	parser := c.NewCParser(stream)
 	tree := parser.CompilationUnit()
 
-	extractor := &FunctionExtractor{}
+	extractor := &CFunctionExtractor{}
 	antlr.NewParseTreeWalker().Walk(extractor, tree)
 	return extractor.Functions, nil
 }
