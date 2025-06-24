@@ -4,6 +4,7 @@ import (
 	"antlr-adapter-go/analyzers/antlr4/c"
 	"antlr-adapter-go/analyzers/antlr4/cpp"
 	"antlr-adapter-go/analyzers/antlr4/csharp"
+	"antlr-adapter-go/analyzers/antlr4/golang"
 	"antlr-adapter-go/analyzers/antlr4/java"
 	"antlr-adapter-go/common"
 	"fmt"
@@ -27,6 +28,8 @@ func AnalyzeCodeFromString(code string, fileName string) ([]common.CodeFileAnaly
 		return csharp.AnalyzeFromString(code), nil
 	case "java":
 		return java.AnalyzeFromString(code), nil
+	case "go":
+		return golang.AnalyzeFromString(code), nil
 	default:
 		return nil, fmt.Errorf("不支持的语言类型: %s", lang)
 	}

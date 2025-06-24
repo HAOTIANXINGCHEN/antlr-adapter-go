@@ -74,6 +74,22 @@ namespace DemoApp {
 }
 `,
 		},
+		{
+			fileName: "example.go",
+			code: `
+package main
+
+import "fmt"
+
+func newTask(ctx context.Context, client common.WsClient, request_id uint64) *Task {
+    return &Task{}
+}
+
+func main() {
+    fmt.Println("Hello from Go!")
+}
+`,
+		},
 	}
 
 	for _, item := range cases {

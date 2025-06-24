@@ -16,6 +16,8 @@ func DetectLanguage(fileName string) string {
 		return "csharp"
 	case ".java":
 		return "java"
+	case ".go":
+		return "go"
 	default:
 		return ""
 	}
