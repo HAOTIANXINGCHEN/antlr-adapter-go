@@ -11,9 +11,14 @@ type FunctionExtractor struct {
 }
 
 func (e *FunctionExtractor) EnterFunctionDefinition(ctx *FunctionDefinitionContext) {
-	name := ctx.Declarator().GetText()
+	declarator := ctx.Declarator()
+	if declarator == nil {
+		return
+	}
+	name := common.FormatDeclarator(ctx.Declarator().GetText())
 	start := ctx.GetStart().GetLine()
 	end := ctx.GetStop().GetLine()
+
 	e.Functions = append(e.Functions, common.CodeFileAnalyzerVO{
 		MethodName:      name,
 		MethodStartLine: start,

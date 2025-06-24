@@ -15,7 +15,7 @@ func (e *CPPFunctionExtractor) EnterFunctionDefinition(ctx *FunctionDefinitionCo
 	if declarator == nil {
 		return
 	}
-	name := declarator.GetText()
+	name := common.FormatDeclarator(ctx.Declarator().GetText())
 	start := ctx.GetStart().GetLine()
 	end := ctx.GetStop().GetLine()
 

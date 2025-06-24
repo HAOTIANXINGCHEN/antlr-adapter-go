@@ -23,6 +23,13 @@ void hello() {
 int add(int a, int b) {
     return a + b;
 }
+
+int main() {
+    hello();
+    int result = add(3, 4);
+    printf("Result: %d\n", result);
+    return 0;
+}
 `,
 		},
 		{
@@ -40,6 +47,13 @@ public:
 int add(int x, int y) {
     return x + y;
 }
+
+int main() {
+    MyClass obj;
+    obj.sayHello();
+    std::cout << "Add: " << add(5, 7) << std::endl;
+    return 0;
+}
 `,
 		},
 		{
@@ -52,6 +66,12 @@ public class Demo {
 
     public int add(int a, int b) {
         return a + b;
+    }
+
+    public static void main(String[] args) {
+        Demo d = new Demo();
+        d.greet();
+        System.out.println("Add: " + d.add(1, 2));
     }
 }
 `,
@@ -79,9 +99,16 @@ namespace DemoApp {
 			code: `
 package main
 
-import "fmt"
+import (
+	"context"
+	"fmt"
+)
 
-func newTask(ctx context.Context, client common.WsClient, request_id uint64) *Task {
+type WsClient interface {}
+
+type Task struct {}
+
+func newTask(ctx context.Context, client WsClient, request_id uint64) *Task {
     return &Task{}
 }
 

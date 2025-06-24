@@ -12,11 +12,15 @@ type JavaFunctionExtractor struct {
 
 func (e *JavaFunctionExtractor) EnterMethodDeclaration(ctx *MethodDeclarationContext) {
 	name := ctx.Identifier().GetText()
+	paramStr := ctx.FormalParameters().GetText()
+	formattedParams := common.FormatParameters(paramStr)
+	fullName := name + formattedParams
+
 	start := ctx.GetStart().GetLine()
 	end := ctx.GetStop().GetLine()
 
 	e.Functions = append(e.Functions, common.CodeFileAnalyzerVO{
-		MethodName:      name,
+		MethodName:      fullName,
 		MethodStartLine: start,
 		MethodEndLine:   end,
 	})
